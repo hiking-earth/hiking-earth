@@ -1,0 +1,618 @@
+{
+  "beforeMain": "9bbe685cb730e4cac92074b58da75642eadf962e",
+  "nonMainRemoteBranches": 87,
+  "branches": [
+    {
+      "branch": "codex/client-entry",
+      "sha": "42e9a59268e7b2e3725f54b886e492415dd611c5",
+      "merged": false,
+      "counts": "758\t100",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "codex/cloudflare-primary-sync-20261022",
+      "sha": "6c93dfc45d458c151ba36cfa82a2c332934ae39f",
+      "merged": true,
+      "counts": "754\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "codex/static-fallback-candidate-20261022",
+      "sha": "13413d67057ac6b620d516e7194a05c0e047b5c5",
+      "merged": false,
+      "counts": "753\t1",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "codex/web-development-closeout-20261022",
+      "sha": "6ce560f757963fe502ed544baef9875f71239f9c",
+      "merged": true,
+      "counts": "747\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "dependabot/cargo/clients/desktop/src-tauri/cookie-0.18.3",
+      "sha": "6aebf167063894d3de0f73cf3a8f548d9151ee5f",
+      "merged": false,
+      "counts": "0\t1",
+      "resolution": "compatible update applied or already satisfied; original history preserved"
+    },
+    {
+      "branch": "dependabot/cargo/clients/desktop/src-tauri/rustls-0.23.46",
+      "sha": "a956ae583376485eb170c841cd8489f502cb7e45",
+      "merged": false,
+      "counts": "3\t1",
+      "resolution": "compatible update applied or already satisfied; original history preserved"
+    },
+    {
+      "branch": "dependabot/npm_and_yarn/baseline-browser-mapping-2.11.25",
+      "sha": "7670c2c16cac019f4f1b36fe7a014e892692ab8e",
+      "merged": false,
+      "counts": "759\t1",
+      "resolution": "compatible update applied or already satisfied; original history preserved"
+    },
+    {
+      "branch": "dependabot/npm_and_yarn/browserslist-4.29.0",
+      "sha": "ff2a9137fbd9bc7c0c80c2f317463aebe944f16e",
+      "merged": false,
+      "counts": "759\t1",
+      "resolution": "compatible update applied or already satisfied; original history preserved"
+    },
+    {
+      "branch": "dependabot/npm_and_yarn/clients/app/fast-xml-parser-5.12.0",
+      "sha": "2ed0a71d2f42a391f495dd598a8f0db5431a23b8",
+      "merged": false,
+      "counts": "3\t1",
+      "resolution": "compatible update applied or already satisfied; original history preserved"
+    },
+    {
+      "branch": "dependabot/npm_and_yarn/fast-uri-3.1.9",
+      "sha": "72e0864e3d87b3679e8696d97fd3430c3289b5ca",
+      "merged": false,
+      "counts": "753\t1",
+      "resolution": "compatible update applied or already satisfied; original history preserved"
+    },
+    {
+      "branch": "dependabot/npm_and_yarn/js-yaml-4.3.2",
+      "sha": "030899e84a77e8f29115967549568f1b342937b5",
+      "merged": false,
+      "counts": "759\t1",
+      "resolution": "compatible update applied or already satisfied; original history preserved"
+    },
+    {
+      "branch": "dependabot/npm_and_yarn/maplibre-gl-6.4.1",
+      "sha": "0c05cb8fc6a1e9cfa96b3aba6976ac138a17fe05",
+      "merged": false,
+      "counts": "759\t1",
+      "resolution": "compatible update applied or already satisfied; original history preserved"
+    },
+    {
+      "branch": "dependabot/npm_and_yarn/multi-05c505ab13",
+      "sha": "1e4c2d08c968ae32daf6cd736a7cb789bbaabc79",
+      "merged": false,
+      "counts": "753\t1",
+      "resolution": "compatible update applied or already satisfied; original history preserved"
+    },
+    {
+      "branch": "dependabot/npm_and_yarn/multi-7ead487b0a",
+      "sha": "8ae3368c98bd820e8a475979bdf73404069bbe6a",
+      "merged": false,
+      "counts": "759\t1",
+      "resolution": "compatible update applied or already satisfied; original history preserved"
+    },
+    {
+      "branch": "dependabot/npm_and_yarn/multi-c56aa31fd0",
+      "sha": "28d9867e46ef13f1d56fa56941700ef1cdc3fca0",
+      "merged": false,
+      "counts": "759\t1",
+      "resolution": "compatible update applied or already satisfied; original history preserved"
+    },
+    {
+      "branch": "dependabot/npm_and_yarn/multi-ca7d68d059",
+      "sha": "e8de80819ab591e298b654cad42a5ab679d1f836",
+      "merged": false,
+      "counts": "753\t1",
+      "resolution": "history-preserved; runtime upgrade deferred to keep the React 19.2.6 and RSC dependency set compatible"
+    },
+    {
+      "branch": "dependabot/npm_and_yarn/react-server-dom-webpack-19.3.1",
+      "sha": "e050cff42dd7faa7216def70662c7cefa97b2f8e",
+      "merged": false,
+      "counts": "753\t1",
+      "resolution": "history-preserved; runtime upgrade deferred to keep the React 19.2.6 and RSC dependency set compatible"
+    },
+    {
+      "branch": "dependabot/npm_and_yarn/source-map-js-1.2.2",
+      "sha": "a6a368c9c0b65fecf8a895783901f8046c798eb3",
+      "merged": false,
+      "counts": "753\t1",
+      "resolution": "compatible update applied or already satisfied; original history preserved"
+    },
+    {
+      "branch": "dependabot/npm_and_yarn/vite-8.3.5",
+      "sha": "d025256223211cc9c5aee7099ae9c8fd0ed468fd",
+      "merged": false,
+      "counts": "753\t1",
+      "resolution": "compatible update applied or already satisfied; original history preserved"
+    },
+    {
+      "branch": "legacy/client-pr/1",
+      "sha": "69b523f6a543f7ed102dedab60c5b51c0dec5c22",
+      "merged": false,
+      "counts": "734\t12",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "legacy/client-pr/10",
+      "sha": "245b0f04354734004f470cb9112245f0dfa4f346",
+      "merged": true,
+      "counts": "96\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/11",
+      "sha": "d00a252260afcdb0b67f241c6187790f497c87ca",
+      "merged": true,
+      "counts": "93\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/12",
+      "sha": "427e9cfde7e90ed5af24674c345b0611ff1ada1c",
+      "merged": true,
+      "counts": "91\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/13",
+      "sha": "7dfe83da26cdefac2325df73fcfe75f5652c4c6f",
+      "merged": true,
+      "counts": "87\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/14",
+      "sha": "99a4e8a8789b097bb993e67dc45c4e0c6087cc39",
+      "merged": true,
+      "counts": "84\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/15",
+      "sha": "3291b989fbd82fc6267ef3818884987197b30361",
+      "merged": true,
+      "counts": "82\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/16",
+      "sha": "8700e05203752098958af9110174feaa89fe0cf6",
+      "merged": true,
+      "counts": "80\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/17",
+      "sha": "1600a1b05fd344e03d1a4a85ed4f498e77afa4bc",
+      "merged": true,
+      "counts": "78\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/18",
+      "sha": "ba3f53208429ee63d435b58be8dff5282d5b0f5d",
+      "merged": true,
+      "counts": "76\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/19",
+      "sha": "823d10a4fe9e790b23c352db6f5c6cbd8579b1cb",
+      "merged": true,
+      "counts": "74\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/2",
+      "sha": "34f00a2c44c229499991df93f37786a92424882b",
+      "merged": false,
+      "counts": "184\t1",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "legacy/client-pr/20",
+      "sha": "c256e08f15f37ee9338f7cdbce2ee9a77125dd59",
+      "merged": true,
+      "counts": "72\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/21",
+      "sha": "76cfa2c92e03c55b90217e4fd66c5c85a888ae73",
+      "merged": true,
+      "counts": "70\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/22",
+      "sha": "d86f5a7b10a62df66117aead90306109b4e0d798",
+      "merged": true,
+      "counts": "68\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/23",
+      "sha": "6d108c7481e41c2a358fd81febcba6d3a9db3ca5",
+      "merged": true,
+      "counts": "66\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/24",
+      "sha": "df06ed4d40e5583d751bef7262701dcfdaf7b48e",
+      "merged": true,
+      "counts": "64\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/25",
+      "sha": "66f160f1d5a2fa453eb89b98b771d037afe32234",
+      "merged": true,
+      "counts": "62\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/26",
+      "sha": "173147c0152e91128460d1e41615e8ae15d66356",
+      "merged": true,
+      "counts": "60\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/27",
+      "sha": "b841cbb5690c8ebec7fd80d76474ad39aa5db6da",
+      "merged": true,
+      "counts": "58\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/28",
+      "sha": "cd6b12d53ee23503a73fdd15c0166e67ebc256a4",
+      "merged": true,
+      "counts": "56\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/29",
+      "sha": "954c5e873f35ffb42a68f8d9979c78b1fe949740",
+      "merged": true,
+      "counts": "54\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/3",
+      "sha": "8c05d600b17558d8a70604be3d5e5e5772fb5af9",
+      "merged": false,
+      "counts": "734\t1",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "legacy/client-pr/30",
+      "sha": "7094731a5db7428e817398209a025ac5de70230d",
+      "merged": true,
+      "counts": "52\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/31",
+      "sha": "a378087e164a948d6bd30db3bc93660409432e74",
+      "merged": true,
+      "counts": "52\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/32",
+      "sha": "9d7dda1d8f3aa99dab26a1833d7ddc87c961f1f6",
+      "merged": true,
+      "counts": "45\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/33",
+      "sha": "694dd4d737d57479246f1a51bd0f65130e0aac2d",
+      "merged": true,
+      "counts": "43\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/client-pr/4",
+      "sha": "e26b841dacbec9917a076e0cdb24c30abaff5e1f",
+      "merged": false,
+      "counts": "183\t3",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "legacy/client-pr/5",
+      "sha": "befa2eced86e79e8d1326b20de2795b7ac8ae9ab",
+      "merged": false,
+      "counts": "183\t1",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "legacy/client-pr/6",
+      "sha": "6da0091e93d9c9803e32c4690e9c8f371cb2616c",
+      "merged": false,
+      "counts": "183\t1",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "legacy/client-pr/7",
+      "sha": "a32683024cb3820a816130019a6fede07f640fcd",
+      "merged": false,
+      "counts": "166\t4",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "legacy/client-pr/8",
+      "sha": "527606796f5aeb7f92f73da390e5f2a575098b77",
+      "merged": false,
+      "counts": "166\t2",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "legacy/client-pr/9",
+      "sha": "8451537e4e20ca3f373e4594456cf85cf45f83fc",
+      "merged": true,
+      "counts": "99\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/account-core-boundary-20261023",
+      "sha": "6d108c7481e41c2a358fd81febcba6d3a9db3ca5",
+      "merged": true,
+      "counts": "66\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/backend-closeout-source-20261022",
+      "sha": "8700e05203752098958af9110174feaa89fe0cf6",
+      "merged": true,
+      "counts": "80\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/bounded-cloud-cli-20261022",
+      "sha": "1600a1b05fd344e03d1a4a85ed4f498e77afa4bc",
+      "merged": true,
+      "counts": "78\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/candidate-archive-palette-20261023",
+      "sha": "cd6b12d53ee23503a73fdd15c0166e67ebc256a4",
+      "merged": true,
+      "counts": "56\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/candidate-build-entry-20261022",
+      "sha": "7dfe83da26cdefac2325df73fcfe75f5652c4c6f",
+      "merged": true,
+      "counts": "87\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/catalog-source-align-20261022",
+      "sha": "d00a252260afcdb0b67f241c6187790f497c87ca",
+      "merged": true,
+      "counts": "93\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/client-feature-closeout-20261022",
+      "sha": "823d10a4fe9e790b23c352db6f5c6cbd8579b1cb",
+      "merged": true,
+      "counts": "74\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/client-resource-candidate-20261023",
+      "sha": "b841cbb5690c8ebec7fd80d76474ad39aa5db6da",
+      "merged": true,
+      "counts": "58\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/client-resource-chain-20261022",
+      "sha": "ba3f53208429ee63d435b58be8dff5282d5b0f5d",
+      "merged": true,
+      "counts": "76\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/development-handoff-20261023",
+      "sha": "694dd4d737d57479246f1a51bd0f65130e0aac2d",
+      "merged": true,
+      "counts": "43\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/gear-scan-candidates-20261013",
+      "sha": "befa2eced86e79e8d1326b20de2795b7ac8ae9ab",
+      "merged": false,
+      "counts": "183\t1",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "legacy/clients/codex/global-pbf-source-closeout-20261023",
+      "sha": "df06ed4d40e5583d751bef7262701dcfdaf7b48e",
+      "merged": true,
+      "counts": "64\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/gps-mainline-20261022",
+      "sha": "8451537e4e20ca3f373e4594456cf85cf45f83fc",
+      "merged": true,
+      "counts": "99\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/home-theme-parity-20261022",
+      "sha": "427e9cfde7e90ed5af24674c345b0611ff1ada1c",
+      "merged": true,
+      "counts": "91\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/map-primary-distribution-20261022",
+      "sha": "99a4e8a8789b097bb993e67dc45c4e0c6087cc39",
+      "merged": true,
+      "counts": "84\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/mobile-privacy-controls",
+      "sha": "cbf6281603e2306de1007e51148c3a3f49ab4b96",
+      "merged": true,
+      "counts": "154\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/model-byte-preservation-20261022",
+      "sha": "76cfa2c92e03c55b90217e4fd66c5c85a888ae73",
+      "merged": true,
+      "counts": "70\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/native-map-catalog-alignment-20261023",
+      "sha": "a378087e164a948d6bd30db3bc93660409432e74",
+      "merged": true,
+      "counts": "52\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/news-expiry-refresh-feature",
+      "sha": "a32683024cb3820a816130019a6fede07f640fcd",
+      "merged": false,
+      "counts": "166\t4",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "legacy/clients/codex/news-policy-publish-20261022",
+      "sha": "245b0f04354734004f470cb9112245f0dfa4f346",
+      "merged": true,
+      "counts": "96\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/news-publication-age-gate-20261021",
+      "sha": "527606796f5aeb7f92f73da390e5f2a575098b77",
+      "merged": false,
+      "counts": "166\t2",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "legacy/clients/codex/offline-map-worker-closeout-20261022",
+      "sha": "c256e08f15f37ee9338f7cdbce2ee9a77125dd59",
+      "merged": true,
+      "counts": "72\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/optional-offline-terrain-20261023",
+      "sha": "9d7dda1d8f3aa99dab26a1833d7ddc87c961f1f6",
+      "merged": true,
+      "counts": "45\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/photo-clock-consent-20261023",
+      "sha": "173147c0152e91128460d1e41615e8ae15d66356",
+      "merged": true,
+      "counts": "60\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/regional-pbf-collector-20261013",
+      "sha": "6da0091e93d9c9803e32c4690e9c8f371cb2616c",
+      "merged": false,
+      "counts": "183\t1",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "legacy/clients/codex/release-source-closeout-20261022",
+      "sha": "d86f5a7b10a62df66117aead90306109b4e0d798",
+      "merged": true,
+      "counts": "68\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/route-audit-scheduler-20261022",
+      "sha": "3291b989fbd82fc6267ef3818884987197b30361",
+      "merged": true,
+      "counts": "82\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/route-partial-collection-gate",
+      "sha": "69b523f6a543f7ed102dedab60c5b51c0dec5c22",
+      "merged": false,
+      "counts": "734\t12",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "legacy/clients/codex/scenic-review-source-20261023",
+      "sha": "66f160f1d5a2fa453eb89b98b771d037afe32234",
+      "merged": true,
+      "counts": "62\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/source-identity-handoff-20261023",
+      "sha": "954c5e873f35ffb42a68f8d9979c78b1fe949740",
+      "merged": true,
+      "counts": "54\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/usgs-discovery-candidate-20261023",
+      "sha": "7094731a5db7428e817398209a025ac5de70230d",
+      "merged": true,
+      "counts": "52\t0",
+      "resolution": "already-in-main-history"
+    },
+    {
+      "branch": "legacy/clients/codex/usgs-trails-catalog",
+      "sha": "e26b841dacbec9917a076e0cdb24c30abaff5e1f",
+      "merged": false,
+      "counts": "183\t3",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "legacy/clients/codex/web-client-home-visual-parity",
+      "sha": "e0a4c1add754b3de20d6054fe8cbec962e8cad55",
+      "merged": false,
+      "counts": "166\t2",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "legacy/clients/codex/windows-model-candidate-20261022",
+      "sha": "495c66536e18a67b847d82cfdbe29d784ae6c948",
+      "merged": false,
+      "counts": "67\t1",
+      "resolution": "superseded pre-monorepo history preserved; current newer implementation retained"
+    },
+    {
+      "branch": "legacy/clients/main",
+      "sha": "ab62579a4fecd059a8a760158a250f01f0688f10",
+      "merged": true,
+      "counts": "42\t0",
+      "resolution": "already-in-main-history"
+    }
+  ],
+  "policy": "main-only; do not create branches without explicit owner confirmation",
+  "securityAlerts": "enabled",
+  "automaticSecurityUpdateBranches": "disabled"
+}
