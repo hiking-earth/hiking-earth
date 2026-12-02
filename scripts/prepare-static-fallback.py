@@ -15,7 +15,7 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    source = root / 'static-fallback'
+    source = root / '部署与发布' / '静态备用站'
     names = ['index.html', 'blue-marble-mercator-4096.webp',
              'blue-marble-mercator-4096.webp.provenance.json']
     files = [source / name for name in names]
@@ -34,7 +34,7 @@ def main():
         if sha(output / path.name) != sha(path):
             raise ValueError('Copied fallback resource differs')
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
-    dirty = subprocess.check_output(['git', 'status', '--porcelain', '--', 'static-fallback', 'scripts/prepare-static-fallback.py'], cwd=root, text=True)
+    dirty = subprocess.check_output(['git', 'status', '--porcelain', '--', '部署与发布/静态备用站', 'scripts/prepare-static-fallback.py'], cwd=root, text=True)
     record = {'schemaVersion': 1, 'kind': 'static-fallback', 'project': 'hiking-earth-web-static-fallback', 'sourceCommit': commit,
               'sourceDirty': bool(dirty.strip()), 'functionalAcceptance': False,
               'preparationDoesNotProveDeployment': True,

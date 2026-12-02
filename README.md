@@ -42,7 +42,7 @@ npm run dev:desktop    # 桌面开发
 npm run build:desktop  # 覆盖同一位置的本机候选 .app，不生成其他平台包
 ```
 
-网站默认地址为 `http://localhost:8080/`。macOS 本机候选 App 固定输出到 `clients/desktop/src-tauri/target/release/bundle/macos/徒步地球.app`。开发、安装和验收记录见 [仓库整合与开发准备](docs/仓库整合与开发准备-2026-11-13.md)。
+网站默认地址为 `http://localhost:8080/`。macOS 本机候选 App 固定输出到 `clients/desktop/src-tauri/target/release/bundle/macos/徒步地球.app`。开发、安装和验收记录见 [仓库整合与开发准备](项目文档/仓库整合与开发准备-2026-11-13.md)。
 
 ```bash
 npm run lint
@@ -87,9 +87,9 @@ db/、drizzle/        数据库定义和迁移目录
 worker/、scripts/    运行入口、构建与发布脚本
 .github/workflows/   CI、候选构建与静态备用站工作流
 tests/               产品边界与渲染回归测试
-docs/                项目文档和历史记录
-archives/            历史迁移和审计记录
-static-fallback/     静态备用站
+项目文档/                项目文档和历史记录
+团队交接/仓库记录/            历史迁移和审计记录
+部署与发布/静态备用站/     静态备用站
 examples/            D1 数据库示例
 public/              网站公开静态资源
 build/               Sites 构建插件
@@ -102,4 +102,4 @@ build/               Sites 构建插件
 
 目前仍保留发布闸门：路线逐条核验、图片权利台账、天气正式凭据、法律联系信息，以及跨端实机验收完成前，不应把本项目宣传为正式的徒步导航或实时开放状态服务。
 
-项目目录和文档入口见 [目录索引](docs/README.md)。
+项目目录和文档入口见 [目录索引](项目文档/README.md)。

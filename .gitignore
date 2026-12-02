@@ -55,3 +55,7 @@ public/route-catalog/
 
 # Catalog provenance stays in the pinned client source; package verified gzip pages.
 /data/catalog/
+
+# 本地个人资料与私有配置
+/工作区/
+/本地私有/
