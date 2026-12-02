@@ -6,7 +6,9 @@
     "mergedAt": "2026-10-23T03:00:46Z",
     "number": 33,
     "state": "MERGED",
-    "title": "Document independent development and candidate handoff"
+    "title": "Document independent development and candidate handoff",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -15,7 +17,9 @@
     "mergedAt": "2026-10-23T02:40:14Z",
     "number": 32,
     "state": "MERGED",
-    "title": "Add optional regional offline terrain across clients"
+    "title": "Add optional regional offline terrain across clients",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -24,7 +28,9 @@
     "mergedAt": "2026-10-22T21:43:16Z",
     "number": 31,
     "state": "MERGED",
-    "title": "Align native map palette and standalone catalog source"
+    "title": "Align native map palette and standalone catalog source",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -33,7 +39,9 @@
     "mergedAt": "2026-10-22T21:13:53Z",
     "number": 30,
     "state": "MERGED",
-    "title": "Add bounded USGS discovery candidate source"
+    "title": "Add bounded USGS discovery candidate source",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -42,7 +50,9 @@
     "mergedAt": "2026-10-22T20:43:13Z",
     "number": 29,
     "state": "MERGED",
-    "title": "Add source identity handoff recorder"
+    "title": "Add source identity handoff recorder",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -51,7 +61,9 @@
     "mergedAt": "2026-10-22T19:14:16Z",
     "number": 28,
     "state": "MERGED",
-    "title": "fix: retain hidden compiler chunks and protect pinned web palettes"
+    "title": "fix: retain hidden compiler chunks and protect pinned web palettes",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -60,7 +72,9 @@
     "mergedAt": "2026-10-22T18:44:25Z",
     "number": 27,
     "state": "MERGED",
-    "title": "build: add pinned shared client resource candidate workflow"
+    "title": "build: add pinned shared client resource candidate workflow",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -69,7 +83,9 @@
     "mergedAt": "2026-10-22T18:13:23Z",
     "number": 26,
     "state": "MERGED",
-    "title": "fix: refresh photo approval expiry and preserve explicit consent"
+    "title": "fix: refresh photo approval expiry and preserve explicit consent",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -78,7 +94,9 @@
     "mergedAt": "2026-10-22T17:42:30Z",
     "number": 25,
     "state": "MERGED",
-    "title": "feat: add human-reviewed image catalog preparation and expiry guard"
+    "title": "feat: add human-reviewed image catalog preparation and expiry guard",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -87,7 +105,9 @@
     "mergedAt": "2026-10-22T16:32:17Z",
     "number": 24,
     "state": "MERGED",
-    "title": "feat: add bounded global regional route discovery sources"
+    "title": "feat: add bounded global regional route discovery sources",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -96,7 +116,9 @@
     "mergedAt": "2026-10-22T16:16:35Z",
     "number": 23,
     "state": "MERGED",
-    "title": "refactor: separate account core from local migration dependencies"
+    "title": "refactor: separate account core from local migration dependencies",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -105,7 +127,9 @@
     "mergedAt": "2026-10-22T15:36:06Z",
     "number": 22,
     "state": "MERGED",
-    "title": "build: tighten release promotion and package budget gates"
+    "title": "build: tighten release promotion and package budget gates",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -114,7 +138,9 @@
     "mergedAt": "2026-10-22T15:33:18Z",
     "number": 21,
     "state": "MERGED",
-    "title": "build: preserve pinned model bytes on Windows checkout"
+    "title": "build: preserve pinned model bytes on Windows checkout",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -123,7 +149,9 @@
     "mergedAt": "2026-10-22T15:28:08Z",
     "number": 20,
     "state": "MERGED",
-    "title": "feat: wire opt-in offline map request worker and delivery"
+    "title": "feat: wire opt-in offline map request worker and delivery",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -132,7 +160,9 @@
     "mergedAt": "2026-10-22T15:25:20Z",
     "number": 19,
     "state": "MERGED",
-    "title": "feat: integrate cross-platform client development closeout"
+    "title": "feat: integrate cross-platform client development closeout",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -141,7 +171,9 @@
     "mergedAt": "2026-10-22T15:21:45Z",
     "number": 18,
     "state": "MERGED",
-    "title": "build: verify model assets and externalize desktop maps"
+    "title": "build: verify model assets and externalize desktop maps",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -150,7 +182,9 @@
     "mergedAt": "2026-10-22T15:01:44Z",
     "number": 17,
     "state": "MERGED",
-    "title": "fix: bound cloud CLI commands and preserve rollback on timeout"
+    "title": "fix: bound cloud CLI commands and preserve rollback on timeout",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -159,7 +193,9 @@
     "mergedAt": "2026-10-22T14:43:08Z",
     "number": 16,
     "state": "MERGED",
-    "title": "feat: integrate account audit and backend source closeout"
+    "title": "feat: integrate account audit and backend source closeout",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -168,7 +204,9 @@
     "mergedAt": "2026-10-22T14:27:54Z",
     "number": 15,
     "state": "MERGED",
-    "title": "feat: schedule route collection with audit publication gates"
+    "title": "feat: schedule route collection with audit publication gates",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -177,7 +215,9 @@
     "mergedAt": "2026-10-22T14:16:02Z",
     "number": 14,
     "state": "MERGED",
-    "title": "fix: unify map downloads on Cloudflare primary"
+    "title": "fix: unify map downloads on Cloudflare primary",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -186,7 +226,9 @@
     "mergedAt": "2026-10-22T10:13:58Z",
     "number": 13,
     "state": "MERGED",
-    "title": "build: add manual desktop candidate pipeline without publication"
+    "title": "build: add manual desktop candidate pipeline without publication",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -195,7 +237,9 @@
     "mergedAt": "2026-10-22T02:50:34Z",
     "number": 12,
     "state": "MERGED",
-    "title": "Align shared homepage backdrop with website"
+    "title": "Align shared homepage backdrop with website",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -204,7 +248,9 @@
     "mergedAt": "2026-10-22T02:45:10Z",
     "number": 11,
     "state": "MERGED",
-    "title": "Align mainline source and published catalog generations"
+    "title": "Align mainline source and published catalog generations",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -213,7 +259,9 @@
     "mergedAt": "2026-10-22T02:29:39Z",
     "number": 10,
     "state": "MERGED",
-    "title": "Keep official notice expiry policy consistent with website publication"
+    "title": "Keep official notice expiry policy consistent with website publication",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -222,7 +270,9 @@
     "mergedAt": "2026-10-22T02:18:55Z",
     "number": 9,
     "state": "MERGED",
-    "title": "Reconcile mainline and add native desktop GPS"
+    "title": "Reconcile mainline and add native desktop GPS",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "codex/mobile-privacy-controls",
@@ -231,7 +281,9 @@
     "mergedAt": "2026-10-21T11:24:13Z",
     "number": 8,
     "state": "MERGED",
-    "title": "fix(catalog): quarantine expired official notices"
+    "title": "fix(catalog): quarantine expired official notices",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "codex/mobile-privacy-controls",
@@ -240,7 +292,9 @@
     "mergedAt": null,
     "number": 7,
     "state": "OPEN",
-    "title": "feat: expand licensed trail sources and retire expired notices"
+    "title": "feat: expand licensed trail sources and retire expired notices",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "codex/mobile-privacy-controls",
@@ -249,7 +303,9 @@
     "mergedAt": null,
     "number": 6,
     "state": "OPEN",
-    "title": "Add bounded worldwide regional PBF refreshers"
+    "title": "Add bounded worldwide regional PBF refreshers",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "codex/mobile-privacy-controls",
@@ -258,7 +314,9 @@
     "mergedAt": null,
     "number": 5,
     "state": "OPEN",
-    "title": "Broaden free outdoor gear detection candidates"
+    "title": "Broaden free outdoor gear detection candidates",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "codex/mobile-privacy-controls",
@@ -267,7 +325,9 @@
     "mergedAt": null,
     "number": 4,
     "state": "OPEN",
-    "title": "Add USGS public hiking discovery catalog"
+    "title": "Add USGS public hiking discovery catalog",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -276,7 +336,9 @@
     "mergedAt": "2026-10-13T11:50:32Z",
     "number": 3,
     "state": "MERGED",
-    "title": "Add gated H5 and mini-program package budget checks"
+    "title": "Add gated H5 and mini-program package budget checks",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "codex/mobile-privacy-controls",
@@ -285,7 +347,9 @@
     "mergedAt": "2026-10-13T11:26:00Z",
     "number": 2,
     "state": "MERGED",
-    "title": "Add five free regional trail discovery sources"
+    "title": "Add five free regional trail discovery sources",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   },
   {
     "baseRefName": "main",
@@ -294,6 +358,8 @@
     "mergedAt": null,
     "number": 1,
     "state": "OPEN",
-    "title": "Fail route refresh when any source is incomplete"
+    "title": "Fail route refresh when any source is incomplete",
+    "currentRetention": "main-history",
+    "legacyBranchesRetiredOn": "2026-12-02"
   }
 ]

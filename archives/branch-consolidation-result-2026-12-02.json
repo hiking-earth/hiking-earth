@@ -1,0 +1,17 @@
+{
+  "completedOn": "2026-12-02",
+  "mainVerifiedBeforeDeletion": "a2e9ede63af4d8d939c3e052a43dd2991526e2b7",
+  "originalNonMainRemoteBranches": 87,
+  "explicitRemoteBranchDeletions": 77,
+  "alreadyAbsentAtDeletion": 10,
+  "staleLocalTrackingRefsRemoved": 70,
+  "localBranches": [
+    "main"
+  ],
+  "remoteBranches": [
+    "main"
+  ],
+  "historyPreserved": true,
+  "vulnerabilityAlerts": "enabled",
+  "automaticSecurityUpdateBranches": "disabled"
+}
