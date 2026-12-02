@@ -83,14 +83,13 @@ data/                路线、来源和探索数据
 clients/app/         共享客户端和云函数
 clients/desktop/     Tauri 桌面端
 clients/shared/      跨端共享数据、设计和版本清单
-db/、drizzle/        数据库定义和迁移目录
-worker/、scripts/    运行入口、构建与发布脚本
+产品代码/后端/       Worker、数据库定义、迁移和 D1 示例
+scripts/             构建与发布脚本
 .github/workflows/   CI、候选构建与静态备用站工作流
 tests/               产品边界与渲染回归测试
 项目文档/                项目文档和历史记录
 团队交接/仓库记录/            历史迁移和审计记录
 部署与发布/静态备用站/     静态备用站
-examples/            D1 数据库示例
 public/              网站公开静态资源
 build/               Sites 构建插件
 .openai/             Sites 项目绑定

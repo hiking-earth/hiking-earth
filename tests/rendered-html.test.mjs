@@ -334,7 +334,7 @@ test("上线前闸门、法律页面、举报联系入口、健康检查和安�
     source("app/layout.tsx"),
     source("app/robots.ts"),
     source("app/api/health/route.ts"),
-    source("worker/index.ts"),
+    source("产品代码/后端/worker/index.ts"),
     source("app/release/page.tsx"),
     source("app/privacy/page.tsx"),
     source("app/report/page.tsx"),

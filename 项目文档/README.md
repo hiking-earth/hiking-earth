@@ -14,13 +14,13 @@
 | clients/desktop/ | Tauri 桌面应用及系统桥接 |
 | clients/shared/ | 多端共享类型、数据、地图和发布清单 |
 | clients/scripts/ | 客户端数据处理、发布与检查脚本 |
-| db/、drizzle/ | 数据库结构和迁移 |
-| worker/ | Cloudflare Worker 入口 |
+| 产品代码/后端/db/、drizzle/ | 数据库结构和迁移 |
+| 产品代码/后端/worker/ | Cloudflare Worker 入口 |
 | build/ | Sites 构建插件 |
 | scripts/ | 网站构建、资源校验和发布脚本 |
 | tests/ | 网站回归测试 |
 | 部署与发布/静态备用站/ | 静态备用站 |
-| examples/ | D1 数据库示例 |
+| 产品代码/后端/examples/ | D1 数据库示例 |
 | .github/ | CI 和手动候选构建工作流 |
 | .openai/ | Sites 项目绑定 |
 | 团队交接/仓库记录/ | 仓库迁移与审计记录 |
