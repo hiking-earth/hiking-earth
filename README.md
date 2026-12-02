@@ -29,10 +29,10 @@
 - Cloudflare Workers（海外运行时与 API）
 - Drizzle ORM（数据层预留）
 
-## 统一开发入口（2026-11-13）
+## 本地开发
 
-后续开发统一在 `hiking-earth/hiking-earth`，本地只使用当前工作文件夹。
-网站源码位于根目录，共享客户端、移动端、桌面端和后端源码位于 `clients/`；两者在同一次 Git 提交中版本化，构建不会再次克隆客户端。
+项目在同一个工作目录的 `main` 上迭代。网站、客户端和发布配置随同一提交版本化。
+本地和 CI 使用 Node.js 22，版本见 [`.nvmrc`](.nvmrc)。使用 nvm 时可先运行 `nvm install && nvm use`。
 
 ```bash
 npm run setup          # 安装网站、客户端与桌面工具依赖
@@ -42,30 +42,19 @@ npm run dev:desktop    # 桌面开发
 npm run build:desktop  # 覆盖同一位置的本机候选 .app，不生成其他平台包
 ```
 
-本机软件本体固定为 `clients/desktop/src-tauri/target/release/bundle/macos/徒步地球.app`。
-该本机构建关闭正式更新签名产物，不代表稳定发布。开发、安装与真机验收状态见 [整合记录](docs/仓库整合与开发准备-2026-11-13.md)。
-
-## 本地开发
-
-项目统一使用 Node.js 22；仓库根目录的 `.nvmrc` 同时供本地 nvm 与 CI 读取。首次安装可运行 `nvm install && nvm use`。
-
-```bash
-npm ci
-npm run dev
-```
-
-默认访问 `http://localhost:8080/`。
+网站默认地址为 `http://localhost:8080/`。macOS 本机候选 App 固定输出到 `clients/desktop/src-tauri/target/release/bundle/macos/徒步地球.app`。开发、安装和验收记录见 [仓库整合与开发准备](docs/仓库整合与开发准备-2026-11-13.md)。
 
 ```bash
 npm run lint
+npm run check:client
 npm test
 ```
 
-`npm test` 会先执行生产构建，再运行 14 项页面结构与产品边界回归测试。
+`npm test` 先构建生产网站，再运行网站回归测试。GitHub Actions 还会检查客户端类型并构建 H5 和微信小程序。
 
 ## 发布流程
 
-Cloudflare Workers 是主站运行环境，GitHub 仓库保存源码和 CI 证据；当前仓库没有自动部署工作流，需在发布候选通过检查后手动部署。生产部署配置位于构建产物 `dist/server/wrangler.json`。
+Cloudflare Workers 是主站运行环境。候选版通过检查后手动部署主站，配置位于构建产物 `dist/server/wrangler.json`。GitHub Pages 静态备用站有独立的手动工作流。
 
 ```bash
 npm run build
@@ -83,7 +72,7 @@ npx wrangler deploy --config wrangler.json
 
 - 贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)
 - 安全问题请按 [SECURITY.md](SECURITY.md) 所述方式报告，不要公开提交漏洞细节。
-- 仓库尚未选择开源许可证。在许可证添加前，代码仅供查看与讨论，不自动授予复制、修改或再发布权利。
+- 仓库已包含 [MIT 许可证](LICENSE)。第三方数据和素材的使用条件见各自的来源与许可记录。
 
 ## 项目结构
 
@@ -91,9 +80,18 @@ npx wrangler deploy --config wrangler.json
 app/                 页面与 Cloudflare 兼容 API
 components/          功能中心与界面组件
 data/                路线、来源和探索数据
+clients/app/         共享客户端和云函数
+clients/desktop/     Tauri 桌面端
+clients/shared/      跨端共享数据、设计和版本清单
+db/、drizzle/        数据库定义和迁移目录
+worker/、scripts/    运行入口、构建与发布脚本
+.github/workflows/   CI、候选构建与静态备用站工作流
 tests/               产品边界与渲染回归测试
 docs/                验收、数据许可、发布与回滚资料
+archives/            历史迁移和审计记录
 ```
+
+客户端入口见 [客户端 README](clients/README.md)。本地私有配置和临时资料可放在 Git 忽略的 `local-private/` 中。
 
 ## 项目状态
 

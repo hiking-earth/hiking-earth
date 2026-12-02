@@ -18,9 +18,10 @@
 /.vinext/
 /out/
 
-# misc
+# macOS metadata and Python caches
 .DS_Store
-*.pem
+__pycache__/
+*.py[cod]
 
 # debug
 npm-debug.log*
@@ -28,8 +29,13 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# Local environment and signing material
 .env*
+*.pem
+*.key
+*.p12
+*.pfx
+/local-private/
 
 # vercel
 .vercel
