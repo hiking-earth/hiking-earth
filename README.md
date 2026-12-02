@@ -87,8 +87,13 @@ db/、drizzle/        数据库定义和迁移目录
 worker/、scripts/    运行入口、构建与发布脚本
 .github/workflows/   CI、候选构建与静态备用站工作流
 tests/               产品边界与渲染回归测试
-docs/                验收、数据许可、发布与回滚资料
+docs/                项目文档和历史记录
 archives/            历史迁移和审计记录
+static-fallback/     静态备用站
+examples/            D1 数据库示例
+public/              网站公开静态资源
+build/               Sites 构建插件
+.openai/             Sites 项目绑定
 ```
 
 客户端入口见 [客户端 README](clients/README.md)。本地私有配置和临时资料可放在 Git 忽略的 `local-private/` 中。
@@ -96,3 +101,5 @@ archives/            历史迁移和审计记录
 ## 项目状态
 
 目前仍保留发布闸门：路线逐条核验、图片权利台账、天气正式凭据、法律联系信息，以及跨端实机验收完成前，不应把本项目宣传为正式的徒步导航或实时开放状态服务。
+
+项目目录和文档入口见 [目录索引](docs/README.md)。
