@@ -4,7 +4,7 @@ import test from "node:test";
 import ts from "typescript";
 
 test("weather proxy accepts a fresh legacy CloudBase forecast without fetchedAt", async () => {
-  const source = await readFile(new URL("../../app/api/weather/route.ts", import.meta.url), "utf8");
+  const source = await readFile(new URL("../../02-前端多端/website/app/api/weather/route.ts", import.meta.url), "utf8");
   const javascript = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText;
@@ -56,7 +56,7 @@ test("weather proxy accepts a fresh legacy CloudBase forecast without fetchedAt"
 });
 
 test("weather proxy rejects a CloudBase response larger than its bounded read limit", async () => {
-  const source = await readFile(new URL("../../app/api/weather/route.ts", import.meta.url), "utf8");
+  const source = await readFile(new URL("../../02-前端多端/website/app/api/weather/route.ts", import.meta.url), "utf8");
   const javascript = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText;
@@ -84,7 +84,7 @@ test("weather proxy rejects a CloudBase response larger than its bounded read li
 });
 
 test("fresh forecast with expired provider Expires is served without caching", async () => {
-  const source = await readFile(new URL("../../app/api/weather/route.ts", import.meta.url), "utf8");
+  const source = await readFile(new URL("../../02-前端多端/website/app/api/weather/route.ts", import.meta.url), "utf8");
   const javascript = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText;

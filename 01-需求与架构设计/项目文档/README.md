@@ -1,23 +1,23 @@
 # 项目目录与文档索引
 
-项目使用一个 Git 仓库，按 01~12 编号模块 + 根目录网站组织。
+项目使用一个 Git 仓库，按 01~12 编号模块组织；网站本体在 02-前端多端/website，仓库根只保留 npm workspace 编排与文稿。
 
 ## 代码目录
 
 | 路径 | 内容 |
 | --- | --- |
-| app/ | 网站页面和 API（vinext/Next 风格，必须位于根目录） |
-| components/ | 网站界面组件 |
-| data/ | 网站路线、来源及共享数据 |
-| public/ | 网站静态资源，部分客户端和路线目录文件由构建生成 |
+| 02-前端多端/website/app/ | 网站页面和 API |
+| 02-前端多端/website/components/ | 网站界面组件 |
+| 02-前端多端/website/data/ | 网站路线、来源及共享数据 |
+| 02-前端多端/website/public/ | 网站静态资源，部分客户端和路线目录文件由构建生成 |
 | 02-前端多端/clients/app/ | uni-app 客户端、云函数和客户端测试 |
 | 02-前端多端/clients/desktop/ | Tauri 桌面应用及系统桥接 |
 | 02-前端多端/clients/shared/ | 多端共享类型、数据、地图和发布清单 |
 | 02-前端多端/clients/scripts/ | 客户端数据处理、发布与检查脚本 |
 | 04-后端业务与Agent服务/后端/db/、drizzle/ | 数据库结构和迁移 |
-| 04-后端业务与Agent服务/后端/worker/ | Cloudflare Worker 入口 |
+| 04-后端业务与Agent服务/后端/worker/ | Cloudflare Worker 入口（被 website/vite.config.ts 引用） |
 | 04-后端业务与Agent服务/后端/examples/ | D1 数据库示例 |
-| 10-部署上架/build/ | Sites 构建插件 |
+| 02-前端多端/website/build/ | Sites 构建插件 |
 | 12-本地运行/scripts/ | 网站构建、资源校验和发布脚本 |
 | 08-测试与安全加固/tests/ | 网站回归测试 |
 | 10-部署上架/部署与发布/静态备用站/ | 静态备用站 |

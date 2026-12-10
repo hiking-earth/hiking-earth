@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-const images = JSON.parse(await readFile(new URL("../../data/scenic-images.json", import.meta.url), "utf8"));
-const component = await readFile(new URL("../../components/RegionPhoto.tsx", import.meta.url), "utf8");
-const page = await readFile(new URL("../../app/page.tsx", import.meta.url), "utf8");
-const privacy = await readFile(new URL("../../app/privacy/page.tsx", import.meta.url), "utf8");
+const images = JSON.parse(await readFile(new URL("../../02-前端多端/website/data/scenic-images.json", import.meta.url), "utf8"));
+const component = await readFile(new URL("../../02-前端多端/website/components/RegionPhoto.tsx", import.meta.url), "utf8");
+const page = await readFile(new URL("../../02-前端多端/website/app/page.tsx", import.meta.url), "utf8");
+const privacy = await readFile(new URL("../../02-前端多端/website/app/privacy/page.tsx", import.meta.url), "utf8");
 
 test("region photos keep attribution, explicit license, and consent-first loading", () => {
   const photo = images.items.find((item) => item.id === "grand-canyon-pima-2010");

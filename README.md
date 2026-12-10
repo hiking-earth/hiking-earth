@@ -54,7 +54,7 @@ npm test
 
 ## 发布流程
 
-Cloudflare Workers 是主站运行环境。候选版通过检查后手动部署主站，配置位于构建产物 `dist/server/wrangler.json`。GitHub Pages 静态备用站有独立的手动工作流。
+Cloudflare Workers 是主站运行环境。候选版通过检查后手动部署主站，配置位于构建产物 `02-前端多端/website/dist/server/wrangler.json`。GitHub Pages 静态备用站有独立的手动工作流。
 
 ```bash
 npm run build
@@ -78,22 +78,18 @@ npx wrangler deploy --config wrangler.json
 
 ```text
 01-需求与架构设计/    项目文档/ + 团队交接/仓库记录/
-02-前端多端/          clients/app（H5）、clients/desktop（Tauri）、clients/shared
-03-API网关/           索引：代码在 app/api/
-04-后端业务与Agent服务/ 后端/（Worker、Drizzle 表结构、迁移、D1 示例）
+02-前端多端/          website/（网站本体）· clients/（app H5、desktop Tauri、shared）
+03-API网关/           索引：代码在 website/app/api/
+04-后端业务与Agent服务/ 后端/（Worker、Drizzle 表结构、迁移、D1 示例）+ drizzle.config.ts
 05-中间件与通信/       索引：同源中转与目录代理
-06-存储层/            索引：data/ 与 04 的 db/drizzle
+06-存储层/            索引：website/data/ 与 04 的 db/drizzle
 07-AI模型层/          索引：浏览器侧 TFJS 装备识别
 08-测试与安全加固/    tests/（12 个回归用例）
 09-容器化与CI-CD/     索引：.github/workflows/ 必须留在仓库根
-10-部署上架/          部署与发布/ + build/（Sites 构建插件）
+10-部署上架/          部署与发布/
 11-监控运营与迭代/     索引：健康检查与发布回滚文档
 12-本地运行/          scripts/（构建、校验与发布脚本）
-app/                  页面与 Cloudflare 兼容 API（vinext 要求位于根目录）
-components/           功能中心与界面组件
-data/                 路线、来源和探索数据
-public/               网站公开静态资源
-.openai/              Sites 项目绑定
+package.json          工作区编排（workspaces）与统一依赖
 .github/workflows/    CI、候选构建与静态备用站工作流
 ```
 

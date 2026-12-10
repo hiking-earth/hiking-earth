@@ -9,7 +9,7 @@ import tseslint from "typescript-eslint";
 
 const eslintConfig = defineConfig([
   globalIgnores([
-    "02-前端多端/clients/**",
+    "../clients/**",
     ".next/**",
     "dist/**",
     "out/**",

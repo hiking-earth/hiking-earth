@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../02-前端多端/website');
 const read = relative => readFileSync(path.join(root, relative), 'utf8');
 
 const page = read('app/offline-map/page.tsx');

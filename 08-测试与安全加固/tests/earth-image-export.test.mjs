@@ -4,8 +4,8 @@ import {mkdtempSync,mkdirSync,copyFileSync,readFileSync,writeFileSync,rmSync} fr
 import path from 'node:path';
 import os from 'node:os';
 import {exportEarthTexture} from '../../12-本地运行/scripts/export-earth-texture.mjs';
-const reviewedAsset=new URL('../../public/static/earth/blue-marble-mercator-4096.webp',import.meta.url);
-const reviewedMetadata=new URL('../../public/static/earth/blue-marble-mercator-4096.webp.provenance.json',import.meta.url);
+const reviewedAsset=new URL('../../02-前端多端/website/public/static/earth/blue-marble-mercator-4096.webp',import.meta.url);
+const reviewedMetadata=new URL('../../02-前端多端/website/public/static/earth/blue-marble-mercator-4096.webp.provenance.json',import.meta.url);
 function fixture(){
   const root=mkdtempSync(path.join(os.tmpdir(),'he-earth-'));
   const component=path.join(root,'app/src/components'),earth=path.join(root,'shared/design/earth');

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const disclosure = readFileSync(new URL('../../app/privacy/page.tsx', import.meta.url), 'utf8');
+const disclosure = readFileSync(new URL('../../02-前端多端/website/app/privacy/page.tsx', import.meta.url), 'utf8');
 
 assert.match(disclosure, /CloudBase/);
 assert.match(disclosure, /GitHub Actions worker/);

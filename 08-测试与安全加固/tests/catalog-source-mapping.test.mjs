@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../02-前端多端/website');
 const read = relative => readFileSync(path.join(root, relative), 'utf8');
 
 const liveCatalog = read('data/live-catalog.ts');
@@ -59,7 +59,7 @@ assert.match(liveCatalog, /日本环境省说明GPS线仍可能有位置误差/,
 const staticCatalog = read('data/static-catalog.ts');
 assert.match(staticCatalog, /page-.*\.bin/, 'website route pages must request directly-served gzip payloads');
 assert.match(staticCatalog, /index\.bin/, 'website route search index must request directly-served gzip payloads');
-const prepareClient = read('12-本地运行/scripts/prepare-client.mjs');
+const prepareClient = readFileSync(new URL('../../12-本地运行/scripts/prepare-client.mjs', import.meta.url), 'utf8');
 assert.ok(prepareClient.includes('filename.replace') && prepareClient.includes("'.bin'"), 'website preparation must retain gzip bytes while publishing opaque file extensions');
 const catalogFiles = prepareClient.match(/const catalogFiles = \{([\s\S]*?)\n\};/);
 assert.ok(catalogFiles, 'website packaging must keep an explicit pinned catalog map');

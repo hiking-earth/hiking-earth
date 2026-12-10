@@ -2,8 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const source = readFileSync("components/GearPhotoScan.tsx", "utf8");
-const privacy = readFileSync("app/privacy/page.tsx", "utf8");
+const webRoot = new URL("../../02-前端多端/website/", import.meta.url);
+const source = readFileSync(new URL("components/GearPhotoScan.tsx", webRoot), "utf8");
+const privacy = readFileSync(new URL("app/privacy/page.tsx", webRoot), "utf8");
 
 test("web free photo detection includes the same manually-confirmed outdoor furniture candidates", () => {
   const expected = [

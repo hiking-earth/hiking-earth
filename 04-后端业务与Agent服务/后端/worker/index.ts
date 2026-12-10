@@ -1,7 +1,7 @@
 /** Cloudflare Worker entry point for the vinext-starter template. */
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
-import clientHtml from "../../../public/client-app/index.html?raw";
+import clientHtml from "../../../02-前端多端/website/public/client-app/index.html?raw";
 
 interface Env {
   ASSETS: Fetcher;

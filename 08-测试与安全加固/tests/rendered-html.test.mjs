@@ -3,10 +3,15 @@ import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
 import ts from "typescript";
 
-const root = new URL("../../", import.meta.url);
+const root = new URL("../../02-前端多端/website/", import.meta.url);
+const repoRoot = new URL("../../", import.meta.url);
 
 async function source(path) {
   return readFile(new URL(path, root), "utf8");
+}
+
+async function repoSource(path) {
+  return readFile(new URL(path, repoRoot), "utf8");
 }
 
 test("3D 地球首屏包含真实卫星、高程和路线交互", async () => {
@@ -204,7 +209,7 @@ test("数据来源闸门不会把演示素材当成正式发布数据", async ()
 });
 
 test("网页色板门禁从网页构建实际生成的文件读取", async () => {
-  const gate = await source("12-本地运行/scripts/check-brand-palette.mjs");
+  const gate = await repoSource("12-本地运行/scripts/check-brand-palette.mjs");
   assert.match(gate, /read\('app\/palette\.ts'\)/);
   assert.match(gate, /read\('app\/palette\.css'\)/);
   assert.match(gate, /read\('app\/theme-color\.ts'\)/);
@@ -270,7 +275,7 @@ test("PWA 安装与离线降级不会缓存实时接口", async () => {
     source("app/page.tsx"),
     source("public/manifest.webmanifest"),
     source("public/sw.js"),
-    source("12-本地运行/scripts/stamp-service-worker.mjs"),
+    repoSource("12-本地运行/scripts/stamp-service-worker.mjs"),
   ]);
   const parsed = JSON.parse(manifest);
   assert.equal(parsed.scope, "/");
@@ -298,7 +303,7 @@ test("隐私控制支持本机数据导出和删除", async () => {
 });
 
 test("网页色板门禁在干净 CI 中通过不可变提交定位客户端源", async () => {
-  const gate = await source("12-本地运行/scripts/check-brand-palette.mjs");
+  const gate = await repoSource("12-本地运行/scripts/check-brand-palette.mjs");
   assert.match(gate, /resolvePinnedClientSource/);
   assert.match(gate, /readClient\('app\/src\/pages\/index\/index\.vue'\)/);
   assert.doesNotMatch(gate, /read\('\.\.\/\.client-source/);
@@ -334,7 +339,7 @@ test("上线前闸门、法律页面、举报联系入口、健康检查和安�
     source("app/layout.tsx"),
     source("app/robots.ts"),
     source("app/api/health/route.ts"),
-    source("04-后端业务与Agent服务/后端/worker/index.ts"),
+    repoSource("04-后端业务与Agent服务/后端/worker/index.ts"),
     source("app/release/page.tsx"),
     source("app/privacy/page.tsx"),
     source("app/report/page.tsx"),

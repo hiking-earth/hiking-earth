@@ -3,7 +3,7 @@ import {existsSync,readdirSync,readFileSync,writeFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const root=fileURLToPath(new URL('../../',import.meta.url));
+const root=path.join(fileURLToPath(new URL('../../',import.meta.url)),'02-前端多端','website');
 const client=path.join(root,'dist','client');
 const worker=path.join(client,'sw.js');
 const digest=createHash('sha256');

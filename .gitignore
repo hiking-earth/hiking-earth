@@ -1,8 +1,8 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
-/.pnp
+node_modules/
+.pnp
 .pnp.*
 .yarn/*
 !.yarn/patches
@@ -11,12 +11,17 @@
 !.yarn/versions
 
 # testing
-/coverage
+coverage/
 
-# next.js
-/.next/
-/.vinext/
-/out/
+# next.js / vite
+.next/
+.vinext/
+out/
+dist/
+.wrangler/
+
+# build metadata
+*.tsbuildinfo
 
 # macOS metadata and Python caches
 .DS_Store
@@ -35,27 +40,28 @@ yarn-error.log*
 *.key
 *.p12
 *.pfx
-/local-private/
+local-private/
 
 # vercel
 .vercel
 
-/dist/
-/.wrangler/
-*.tsbuildinfo
 /outputs/
 /work/
 
 # Shared client generated assets and checkout
-public/client-app/
-public/route-catalog/
+02-前端多端/website/public/client-app/
+02-前端多端/website/public/route-catalog/
+02-前端多端/website/public/vendor/
 .sites-checkout/
 .client-source/
 .client-source-cache/
 
 # Catalog provenance stays in the pinned client source; package verified gzip pages.
-/data/catalog/
+02-前端多端/website/data/catalog/
 
 # 本地个人资料与私有配置
 /工作区/
 /本地私有/
+
+# agent workspace data
+.workbuddy/

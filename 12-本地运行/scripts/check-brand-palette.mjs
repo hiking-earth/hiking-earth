@@ -5,12 +5,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveLocalClientPreviewSource, resolvePinnedClientSource } from './pinned-client-source.mjs';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const root = path.join(repoRoot, '02-前端多端', 'website');
 const read = (relativePath) => readFileSync(path.join(root, relativePath), 'utf8');
-const clientRelease = JSON.parse(read('clients.source.json'));
+const clientRelease = JSON.parse(readFileSync(path.join(repoRoot, 'clients.source.json'), 'utf8'));
 const clientRoot = process.env.HIKING_CLIENT_PREVIEW === '1'
-  ? resolveLocalClientPreviewSource(root, clientRelease)
-  : resolvePinnedClientSource(root, clientRelease);
+  ? resolveLocalClientPreviewSource(repoRoot, clientRelease)
+  : resolvePinnedClientSource(repoRoot, clientRelease);
 const readClient = (relativePath) => readFileSync(path.join(clientRoot, relativePath), 'utf8');
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const paletteSource = read('app/palette.ts');
@@ -107,7 +108,7 @@ const clientEarthBytes = readFileSync(path.join(clientRoot, clientEarthSourcePat
 const webEarthAssetPath = 'public/static/earth/blue-marble-mercator-4096.webp';
 const webEarthBytes = readFileSync(path.join(root, webEarthAssetPath));
 const webEarthProvenance = JSON.parse(read('public/static/earth/blue-marble-mercator-4096.webp.provenance.json'));
-const prepareClient = read('scripts/prepare-client.mjs');
+const prepareClient = readFileSync(path.join(repoRoot, '12-本地运行', 'scripts', 'prepare-client.mjs'), 'utf8');
 assert.ok(prepareClient.includes("path.join(clientRoot, 'app/src/components/earth-texture.json')"),
   'website globe must use the reviewed NASA asset from the pinned client source');
 assert.equal(sha256(clientEarthBytes), clientEarthProvenance.sha256,

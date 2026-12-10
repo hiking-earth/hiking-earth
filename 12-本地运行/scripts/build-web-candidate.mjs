@@ -4,13 +4,14 @@ import {createHash} from 'node:crypto';
 import {existsSync,mkdirSync,readFileSync,readdirSync,lstatSync,writeFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-const root=fileURLToPath(new URL('../../',import.meta.url));
+const repoRoot=fileURLToPath(new URL('../../',import.meta.url));
+const root=path.join(repoRoot,'02-前端多端','website');
 const output=process.argv[2]&&path.resolve(process.argv[2]);
-if(!output||existsSync(output)||output===root||root.startsWith(output+path.sep))throw new Error('Choose a new candidate output directory; existing paths are preserved');
-function git(args){const r=spawnSync('git',args,{cwd:root,encoding:'utf8'});if(r.status!==0)throw new Error('Cannot identify candidate source');return r.stdout.trim();}
+if(!output||existsSync(output)||output===repoRoot||repoRoot.startsWith(output+path.sep))throw new Error('Choose a new candidate output directory; existing paths are preserved');
+function git(args){const r=spawnSync('git',args,{cwd:repoRoot,encoding:'utf8'});if(r.status!==0)throw new Error('Cannot identify candidate source');return r.stdout.trim();}
 const sourceCommit=git(['rev-parse','HEAD']);
 if(!/^[a-f0-9]{40}$/.test(sourceCommit)||git(['status','--porcelain']))throw new Error('Candidate source must be a clean exact checkout');
-const client=JSON.parse(readFileSync(path.join(root,'clients.source.json'),'utf8'));
+const client=JSON.parse(readFileSync(path.join(repoRoot,'clients.source.json'),'utf8'));
 if(!/^[a-f0-9]{40}$/.test(client.ref))throw new Error('Client must be pinned to an immutable commit');
 mkdirSync(output,{recursive:true});
 const record={sourceCommit,clientImportCommit:client.ref,clientCommit:sourceCommit,clientPath:client.path,candidate:true,tested:false,deployed:false,buildExit:null,files:[]};

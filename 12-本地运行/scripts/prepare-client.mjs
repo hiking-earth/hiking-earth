@@ -8,12 +8,13 @@ import path from 'node:path';
 import {resolveLocalClientPreviewSource,resolvePinnedClientSource} from './pinned-client-source.mjs';
 import {exportEarthTexture} from './export-earth-texture.mjs';
 import {loadReleaseManifest} from './release-manifest.mjs';
-const root = fileURLToPath(new URL('../../', import.meta.url));
-const source = JSON.parse(readFileSync(path.join(root, 'clients.source.json'), 'utf8'));
+const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
+const root = path.join(repoRoot, '02-前端多端', 'website');
+const source = JSON.parse(readFileSync(path.join(repoRoot, 'clients.source.json'), 'utf8'));
 const localPreview=process.env.HIKING_CLIENT_PREVIEW==='1';
 const clientRoot=localPreview
- ? resolveLocalClientPreviewSource(root,source)
- : resolvePinnedClientSource(root,source);
+ ? resolveLocalClientPreviewSource(repoRoot,source)
+ : resolvePinnedClientSource(repoRoot,source);
 if(localPreview)process.stdout.write('Preparing a local-only website preview from the current client checkout; this source is not eligible for CI or release packaging.\n');
 // Generate website theme files from the same immutable client source used by
 // this build. Keep the independent website checkout self-contained in CI.
@@ -280,5 +281,5 @@ const gearAdviceSource=readFileSync(path.join(clientRoot,'shared','gear-advice.t
 writeFileSync(path.join(root,'data','gear-advice.ts'),gearAdviceSource);
 
 const mapVendor=path.join(root,'public','vendor','maplibre');mkdirSync(mapVendor,{recursive:true});
-for(const asset of ['maplibre-gl-worker.mjs','maplibre-gl-shared.mjs'])cpSync(path.join(root,'node_modules','maplibre-gl','dist',asset),path.join(mapVendor,asset));
-cpSync(path.join(root,'node_modules','maplibre-gl','LICENSE.txt'),path.join(mapVendor,'LICENSE.txt'));
+for(const asset of ['maplibre-gl-worker.mjs','maplibre-gl-shared.mjs'])cpSync(path.join(repoRoot,'node_modules','maplibre-gl','dist',asset),path.join(mapVendor,asset));
+cpSync(path.join(repoRoot,'node_modules','maplibre-gl','LICENSE.txt'),path.join(mapVendor,'LICENSE.txt'));

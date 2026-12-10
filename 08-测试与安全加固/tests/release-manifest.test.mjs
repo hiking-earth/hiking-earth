@@ -42,8 +42,8 @@ test('malformed stable manifest fails closed', () => {
 });
 
 test('website download center lists the mobile and desktop clients without advertising unsigned iOS packages', () => {
-  const center = readFileSync(new URL('../../components/DownloadCenter.tsx', import.meta.url), 'utf8');
-  const page = readFileSync(new URL('../../app/download/page.tsx', import.meta.url), 'utf8');
+  const center = readFileSync(new URL('../../02-前端多端/website/components/DownloadCenter.tsx', import.meta.url), 'utf8');
+  const page = readFileSync(new URL('../../02-前端多端/website/app/download/page.tsx', import.meta.url), 'utf8');
   for (const platform of ['WEB · PWA', 'IOS · IPADOS', 'ANDROID', 'Windows', 'macOS Apple 芯片', 'macOS Intel', 'Linux', 'WECHAT MINI PROGRAM', 'H5 CLIENT']) {
     assert.ok(center.includes(platform) || page.includes(platform), `download platform missing: ${platform}`);
   }
@@ -53,6 +53,6 @@ test('website download center lists the mobile and desktop clients without adver
   assert.match(center, /const readyManifest = release\?\.ready === true \? release : null/);
   assert.match(center, /const desktopManifest = readyManifest && readyManifest\.desktop\?\.version === readyManifest\.version/);
   assert.equal((center.match(/<a className="download-action" href="\/">/g) || []).length, 2);
-  assert.match(readFileSync(new URL('../../components/DocumentShell.tsx', import.meta.url), 'utf8'), /<a href="\/">← 返回徒步地球<\/a>/);
+  assert.match(readFileSync(new URL('../../02-前端多端/website/components/DocumentShell.tsx', import.meta.url), 'utf8'), /<a href="\/">← 返回徒步地球<\/a>/);
   assert.match(center, /正式版本准备中/);
 });

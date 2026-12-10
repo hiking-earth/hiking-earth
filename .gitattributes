@@ -1,2 +1,6 @@
-clients/shared/models/gear/model.json -text
-clients/shared/models/gear/group1-shard* -text
+02-前端多端/clients/shared/models/gear/model.json -text
+02-前端多端/clients/shared/models/gear/group1-shard* -text
+# Pinned catalog snapshots are hash-verified; keep LF so Windows checkouts match manifests.
+02-前端多端/clients/shared/data/catalog/** text eol=lf
+02-前端多端/clients/shared/data/content/** text eol=lf
+02-前端多端/clients/shared/public-catalog/** text eol=lf

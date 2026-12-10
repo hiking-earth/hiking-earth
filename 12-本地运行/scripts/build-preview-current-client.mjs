@@ -8,8 +8,9 @@ if(process.env.CI==='true'||process.env.GITHUB_ACTIONS==='true'){
   process.exit(1);
 }
 
-const root=fileURLToPath(new URL('../../',import.meta.url));
-const clientRoot=process.env.HIKING_CLIENT_PREVIEW_ROOT||path.join(root,'02-前端多端/clients');
+const repoRoot=fileURLToPath(new URL('../../',import.meta.url));
+const root=path.join(repoRoot,'02-前端多端','website');
+const clientRoot=process.env.HIKING_CLIENT_PREVIEW_ROOT||path.join(repoRoot,'02-前端多端/clients');
 const run=(script,args,env={})=>{
   const result=spawnSync(process.execPath,[script,...args],{
     cwd:root,
@@ -19,10 +20,10 @@ const run=(script,args,env={})=>{
   if(result.error)throw result.error;
   if(result.status!==0)process.exit(result.status??1);
 };
-const prepareScript=path.join(root,'scripts/prepare-client.mjs');
-const buildScript=path.join(root,'node_modules/vinext/dist/cli.js');
-const stampScript=path.join(root,'scripts/stamp-service-worker.mjs');
-for(const script of [prepareScript,buildScript,stampScript])if(!existsSync(script))throw new Error(`Current-client preview prerequisite is missing: ${path.relative(root,script)}`);
+const prepareScript=path.join(repoRoot,'12-本地运行','scripts','prepare-client.mjs');
+const buildScript=path.join(repoRoot,'node_modules','vinext','dist','cli.js');
+const stampScript=path.join(repoRoot,'12-本地运行','scripts','stamp-service-worker.mjs');
+for(const script of [prepareScript,buildScript,stampScript])if(!existsSync(script))throw new Error(`Current-client preview prerequisite is missing: ${path.relative(repoRoot,script)}`);
 run(prepareScript,[]);
 run(buildScript,['build']);
 run(stampScript,[]);

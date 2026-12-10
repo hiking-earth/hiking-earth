@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import ts from "typescript";
 
-const routeUrl = new URL("../../app/api/catalog/route.ts", import.meta.url);
+const routeUrl = new URL("../../02-前端多端/website/app/api/catalog/route.ts", import.meta.url);
 
 async function loadRoute() {
   const source = await readFile(routeUrl, "utf8");
@@ -11,7 +11,7 @@ async function loadRoute() {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText;
   const sourceExports = {};
-  const sourceRegistry = await readFile(new URL('../../data/catalog-sources.ts', import.meta.url), 'utf8');
+  const sourceRegistry = await readFile(new URL('../../02-前端多端/website/data/catalog-sources.ts', import.meta.url), 'utf8');
   new Function('exports', ts.transpileModule(sourceRegistry, {compilerOptions: {module: ts.ModuleKind.CommonJS}}).outputText)(sourceExports);
   const exports = {};
   const require = (specifier) => {

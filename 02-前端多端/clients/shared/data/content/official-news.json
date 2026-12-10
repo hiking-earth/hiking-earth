@@ -3161,56 +3161,6 @@
       "fetchedAt": "2026-10-22T11:55:05.569115+00:00",
       "verified": true,
       "sourceId": "nsw-npws-park-alerts"
-    },
-    {
-      "id": "nps-yellowstone-news-a59edbcd5b3811df5cbc",
-      "title": "Yellowstone Superintendent Cam Sholly Departing Federal Service to Join the National Fish and Wildlife Foundation",
-      "url": "https://www.nps.gov/yell/learn/news/26021.htm",
-      "region": "美国 · 黄石",
-      "industry": "开放管理",
-      "importance": "中",
-      "publishedAt": "2026-09-11T09:21:00-05:00",
-      "sourceLabel": "美国国家公园管理局 · 黄石",
-      "sourceUrl": "https://www.nps.gov/feeds/getNewsRSS.htm?id=yell",
-      "fetchedAt": "2026-10-22T11:55:02.293146+00:00",
-      "verified": true,
-      "sourceId": "nps-yellowstone-news"
-    },
-    {
-      "id": "nps-grand-canyon-news-e8c122492e1bbf1ec665",
-      "title": "Grand Canyon National Park Announces Recovery and Repair Plan Following Flash Flood",
-      "url": "https://www.nps.gov/grca/learn/news/grand-canyon-national-park-announces-recovery-and-repair-plan-following-flash-flood.htm",
-      "region": "美国 · 大峡谷",
-      "center": [
-        -112.113,
-        36.106
-      ],
-      "industry": "开放管理",
-      "importance": "中",
-      "publishedAt": "2026-09-08T16:02:00-05:00",
-      "sourceLabel": "美国国家公园管理局 · 大峡谷",
-      "sourceUrl": "https://www.nps.gov/feeds/getNewsRSS.htm?id=grca",
-      "fetchedAt": "2026-10-22T11:55:02.241614+00:00",
-      "verified": true,
-      "sourceId": "nps-grand-canyon-news"
-    },
-    {
-      "id": "nps-grand-canyon-news-563591a89b51ebb136fd",
-      "title": "Grand Canyon National Park Expands Inner Canyon Closures Following August 29 Flash Flood",
-      "url": "https://www.nps.gov/grca/learn/news/grand-canyon-national-park-expands-inner-canyon-closures-following-august-29-flash-flood.htm",
-      "region": "美国 · 大峡谷",
-      "center": [
-        -112.113,
-        36.106
-      ],
-      "industry": "开放管理",
-      "importance": "中",
-      "publishedAt": "2026-09-03T10:42:00-05:00",
-      "sourceLabel": "美国国家公园管理局 · 大峡谷",
-      "sourceUrl": "https://www.nps.gov/feeds/getNewsRSS.htm?id=grca",
-      "fetchedAt": "2026-10-22T11:55:02.241614+00:00",
-      "verified": true,
-      "sourceId": "nps-grand-canyon-news"
     }
   ],
   "withheldItems": [
