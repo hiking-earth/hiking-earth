@@ -18,7 +18,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Compile and archive immutable website candidate only
-        run: node scripts/build-web-candidate.mjs "$RUNNER_TEMP/web-candidate"
+        run: node 12-本地运行/scripts/build-web-candidate.mjs "$RUNNER_TEMP/web-candidate"
       - name: Preserve candidate or failure source record
         if: always()
         uses: actions/upload-artifact@v4

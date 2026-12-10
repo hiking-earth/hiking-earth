@@ -8,18 +8,18 @@
   "scripts": {
     "dev": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext dev",
     "build": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext build",
-    "build:preview-current-client": "node scripts/build-preview-current-client.mjs",
-    "postbuild": "node scripts/stamp-service-worker.mjs",
+    "build:preview-current-client": "node 12-本地运行/scripts/build-preview-current-client.mjs",
+    "postbuild": "node 12-本地运行/scripts/stamp-service-worker.mjs",
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
-    "test": "npm run build && node --test tests/unified-client-source.test.mjs tests/unified-repository-links.test.mjs tests/rendered-html.test.mjs tests/weather-proxy-compat.test.mjs tests/gear-candidate-parity.test.mjs tests/catalog-source-mapping.test.mjs tests/live-catalog-validation.test.mjs tests/gateway-relay-config.test.mjs tests/offline-map-page.test.mjs tests/scenic-image-display.test.mjs tests/release-manifest.test.mjs tests/earth-image-export.test.mjs",
+    "test": "npm run build && node --test 08-测试与安全加固/tests/unified-client-source.test.mjs 08-测试与安全加固/tests/unified-repository-links.test.mjs 08-测试与安全加固/tests/rendered-html.test.mjs 08-测试与安全加固/tests/weather-proxy-compat.test.mjs 08-测试与安全加固/tests/gear-candidate-parity.test.mjs 08-测试与安全加固/tests/catalog-source-mapping.test.mjs 08-测试与安全加固/tests/live-catalog-validation.test.mjs 08-测试与安全加固/tests/gateway-relay-config.test.mjs 08-测试与安全加固/tests/offline-map-page.test.mjs 08-测试与安全加固/tests/scenic-image-display.test.mjs 08-测试与安全加固/tests/release-manifest.test.mjs 08-测试与安全加固/tests/earth-image-export.test.mjs",
     "lint": "eslint . --ignore-pattern '**/dist/**' --ignore-pattern '**/.next/**' --ignore-pattern '**/.client-source/**' --ignore-pattern '**/.client-source-cache/**' --ignore-pattern '**/.sites-checkout/**' --ignore-pattern '**/public/client-app/**' --ignore-pattern '**/public/vendor/**'",
     "db:generate": "drizzle-kit generate",
-    "prebuild": "node scripts/prepare-client.mjs",
-    "setup": "npm ci && npm --prefix clients/app ci && npm --prefix clients/desktop ci",
-    "dev:client": "npm --prefix clients/app run dev:h5",
-    "dev:desktop": "npm --prefix clients/desktop run dev",
-    "build:desktop": "npm --prefix clients/desktop run build -- --bundles app --config src-tauri/tauri.candidate.conf.json",
-    "check:client": "npm --prefix clients/app run type-check"
+    "prebuild": "node 12-本地运行/scripts/prepare-client.mjs",
+    "setup": "npm ci && npm --prefix 02-前端多端/clients/app ci && npm --prefix 02-前端多端/clients/desktop ci",
+    "dev:client": "npm --prefix 02-前端多端/clients/app run dev:h5",
+    "dev:desktop": "npm --prefix 02-前端多端/clients/desktop run dev",
+    "build:desktop": "npm --prefix 02-前端多端/clients/desktop run build -- --bundles app --config src-tauri/tauri.candidate.conf.json",
+    "check:client": "npm --prefix 02-前端多端/clients/app run type-check"
   },
   "dependencies": {
     "@tensorflow-models/coco-ssd": "2.2.3",

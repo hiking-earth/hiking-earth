@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Prepare a new static delivery directory
-        run: python scripts/prepare-static-fallback.py --output '${{ runner.temp }}/hiking-static-fallback'
+        run: python 12-本地运行/scripts/prepare-static-fallback.py --output '${{ runner.temp }}/hiking-static-fallback'
       - name: Preserve portable static files and source hashes
         uses: actions/upload-artifact@v4
         with:

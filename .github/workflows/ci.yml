@@ -20,14 +20,14 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: node --test tests/unified-client-source.test.mjs
+      - run: node --test 08-测试与安全加固/tests/unified-client-source.test.mjs
       - run: npm run lint
       - run: npm run build
       - name: Check shared green and PWA theme colors
-        run: node scripts/check-brand-palette.mjs
-      - run: node --test tests/rendered-html.test.mjs
-      - run: node --test tests/catalog-source-mapping.test.mjs
-      - run: node --test tests/live-catalog-validation.test.mjs
-      - run: node --test tests/offline-map-page.test.mjs
-      - run: node --test tests/offline-map-privacy-disclosure.test.mjs
-      - run: node --test tests/scenic-image-display.test.mjs
+        run: node 12-本地运行/scripts/check-brand-palette.mjs
+      - run: node --test 08-测试与安全加固/tests/rendered-html.test.mjs
+      - run: node --test 08-测试与安全加固/tests/catalog-source-mapping.test.mjs
+      - run: node --test 08-测试与安全加固/tests/live-catalog-validation.test.mjs
+      - run: node --test 08-测试与安全加固/tests/offline-map-page.test.mjs
+      - run: node --test 08-测试与安全加固/tests/offline-map-privacy-disclosure.test.mjs
+      - run: node --test 08-测试与安全加固/tests/scenic-image-display.test.mjs

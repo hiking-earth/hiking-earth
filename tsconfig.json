@@ -36,6 +36,6 @@
   ],
   "exclude": [
     "node_modules",
-    "clients"
+    "02-前端多端"
   ]
 }

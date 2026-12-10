@@ -9,12 +9,17 @@ import tseslint from "typescript-eslint";
 
 const eslintConfig = defineConfig([
   globalIgnores([
-    "clients/**",
+    "02-前端多端/clients/**",
     ".next/**",
     "dist/**",
     "out/**",
       "build/**",
       "next-env.d.ts",
+      "public/vendor/**",
+      "public/client-app/**",
+      ".client-source/**",
+      ".client-source-cache/**",
+      ".sites-checkout/**",
   ]),
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
