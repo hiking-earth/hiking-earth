@@ -30,7 +30,7 @@ function setup(extra = {}) {
     const mod = { exports: {} }; cache.set(file, mod);
     const flags = new Set(extra.wx ? ['MP-WEIXIN'] : ['H5']);
     const stack = [true];
-    const platformSource = fs.readFileSync(file, 'utf8').split('\n').filter(line => {
+    const platformSource = fs.readFileSync(file, 'utf8').split(/\r?\n/).filter(line => {
       const start = line.match(/^\s*\/\/\s*#(ifdef|ifndef)\s+(.+)$/);
       if (start) {const matches=start[2].trim().split(/\s*\|\|\s*/).some(flag=>flags.has(flag));stack.push(stack[stack.length-1] && (start[1]==='ifdef'?matches:!matches));return false;}
       if (/^\s*\/\/\s*#endif/.test(line)) {stack.pop();return false;}

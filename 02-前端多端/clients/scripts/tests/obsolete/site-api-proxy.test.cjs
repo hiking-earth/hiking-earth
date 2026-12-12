@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const ts=require('../../site-release/node_modules/typescript');
-const code=ts.transpileModule(fs.readFileSync(path.resolve(__dirname,'../../site-release/app/api/client-api/route.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+const ts=require('../../app/node_modules/typescript');
+const code=ts.transpileModule(fs.readFileSync(path.resolve(__dirname,'../../../website/app/api/client-api/route.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 const exportsObject={};new Function('require','exports',code)(()=>({NextResponse:{json:Response.json}}),exportsObject);
 test('same-origin proxy fixes destination and forwards bearer without caching',async()=>{const original=global.fetch;let call;
  global.fetch=async(url,options)=>{call={url,options};return Response.json({ok:false,code:'SESSION_EXPIRED',errMsg:'expired'},{status:401});};

@@ -1,7 +1,7 @@
 <template>
-  <view class="page explore-home">
+  <view class="page explore-home" :style="{'--he-status-bar': statusBarHeight + 'px', '--he-capsule-inset': capsuleInset + 'px'}">
     <view class="home-topbar">
-      <view class="home-brand"><view class="brand-mark" aria-hidden="true"><view class="brand-mountain"><view class="mountain-slope mountain-back-left"></view><view class="mountain-slope mountain-back-right"></view><view class="mountain-slope mountain-front-left"></view><view class="mountain-slope mountain-front-right"></view><view class="mountain-base"></view></view></view><view><text class="brand-name">徒步地球</text><text class="brand-caption">全球徒步路线</text></view></view>
+      <view class="home-brand"><image class="brand-mark" src="/static/brand-icon.png" mode="aspectFit" aria-hidden="true" /><view><text class="brand-name">徒步地球</text><text class="brand-caption">全球徒步路线</text></view></view>
       <view class="home-tabs"><text class="home-tab active">徒步路线</text><navigator class="home-tab" url="/pages/route/news">官方户外公告</navigator></view>
       <button class="home-cta he-primary" @click="openCompanions">发起约伴 ›</button>
     </view>
@@ -86,11 +86,28 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
-import { onPageScroll } from "@dcloudio/uni-app";
+import { onPageScroll, onShareAppMessage, onShareTimeline } from "@dcloudio/uni-app";
 import ExploreGlobe from "@/components/ExploreGlobe.vue";
 const selectedRoute=ref('');
 const pageScrollTop=ref(0);
+// 小程序没有 --status-bar-height CSS 变量，这里用真实状态栏高度，避免顶部工具栏被刘海/状态栏遮挡。
+const statusBarHeight=ref(0);
+try{const win:any=(uni as any).getWindowInfo?(uni as any).getWindowInfo():uni.getSystemInfoSync();statusBarHeight.value=Number(win?.statusBarHeight)||0;}catch{statusBarHeight.value=0;}
+// 小程序右上角胶囊（…/关闭）会压住顶栏右侧按钮，这里按胶囊宽度预留右侧空间。
+const capsuleInset=ref(0);
+// #ifdef MP-WEIXIN
+try{
+  const rect:any=(uni as any).getMenuButtonBoundingClientRect?.();
+  const win:any=(uni as any).getWindowInfo?(uni as any).getWindowInfo():uni.getSystemInfoSync();
+  const width=Number(win?.windowWidth)||0;
+  if(rect&&rect.left&&width)capsuleInset.value=Math.max(0,width-Number(rect.left))+6;
+}catch{capsuleInset.value=0;}
+// #endif
 onPageScroll(event=>{pageScrollTop.value=event.scrollTop;});
+// 分享卡片统一使用品牌图标（与桌面快捷方式、PWA 图标同一张）。
+const shareCover='/static/share-icon.png';
+onShareAppMessage(()=>({title:'徒步地球 · 今天，走哪一条？',path:'/pages/index/index',imageUrl:shareCover}));
+onShareTimeline(()=>({title:'徒步地球 · 今天，走哪一条？',imageUrl:shareCover}));
 import { ROUTES, catalogCacheState, catalogRefreshState, refreshRouteCatalog, rememberDiscoveredRoute } from "@/services/route-catalog";
 import {searchPublicCatalog, type PublicCatalogSource} from "@/services/catalog-search";
 import type {HikingRoute} from "@shared/types/route";
@@ -150,13 +167,13 @@ function openCompanions(){uni.switchTab({url:'/pages/companion/companion'});}
 <style lang="scss" scoped>
 .page { --he-home-mobile-panel-height:63vh; display:flex; flex-direction:column; min-height:100vh; background-color:var(--he-bg, var(--he-color-background)); background-image:radial-gradient(ellipse at 48% 48%,rgba(25,65,112,.3) 0,rgba(6,19,43,.2) 30%,transparent 60%),radial-gradient(ellipse at 18% 14%,rgba(63,73,136,.2),transparent 32%),radial-gradient(circle,rgba(255,255,255,.718) 0 1px,transparent 1.5px),radial-gradient(circle,rgba(170,204,255,.585) 0 1px,transparent 1.7px),radial-gradient(circle,rgba(255,240,201,.429) 0 1.2px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.256) 0 .8px,transparent 1.4px),radial-gradient(circle,rgba(128,171,255,.224) 0 1.4px,transparent 2px),linear-gradient(145deg,#010208 0%,#04091b 45%,#000106 100%);background-size:auto,auto,137px 149px,211px 197px,293px 257px,71px 83px,367px 331px,auto;background-position:center,center,17px 31px,79px 113px,151px 47px,11px 19px,203px 91px,center;background-repeat:no-repeat,no-repeat,repeat,repeat,repeat,repeat,repeat,no-repeat;color:var(--he-text, var(--he-color-text)); }
 .home-topbar{display:flex;align-items:center;gap:20px;min-height:var(--he-home-topbar-height, 66px);margin:12px 12px 0;padding:0 14px;border:1px solid var(--he-overlay-border, rgba(255,255,255,.12));border-radius:var(--he-home-topbar-radius, 20px);background:var(--he-overlay, rgba(5,12,18,.84));box-sizing:border-box}
-.home-brand{display:flex;align-items:center;gap:10px;min-width:200px}.brand-mark{display:grid;place-items:center;width:var(--he-home-brand-mark-size, 40px);height:var(--he-home-brand-mark-size, 40px);border-radius:13px;background:var(--he-color-accent);color:var(--he-color-on-accent);flex:none}.brand-mountain{position:relative;width:20px;height:17px}.mountain-slope,.mountain-base{position:absolute;height:2px;border-radius:2px;background:var(--he-color-on-accent);transform-origin:left center}.mountain-back-left{left:1px;top:14px;width:12px;transform:rotate(-58deg)}.mountain-back-right{left:7px;top:3.8px;width:13px;transform:rotate(58deg)}.mountain-front-left{left:9px;top:12px;width:7px;transform:rotate(-42deg)}.mountain-front-right{left:14px;top:7px;width:9px;transform:rotate(61deg)}.mountain-base{left:1px;top:15px;width:18px}.brand-name,.brand-caption{display:block;line-height:1.2}.brand-name{font-size:16px;font-weight:700;color:var(--he-text, var(--he-color-text))}.brand-caption{margin-top:4px;color:var(--he-muted, var(--he-color-muted));font-size:10px;letter-spacing:.12em}
+.home-brand{display:flex;align-items:center;gap:10px;min-width:200px}.brand-mark{display:block;width:var(--he-home-brand-mark-size, 40px);height:var(--he-home-brand-mark-size, 40px);border-radius:13px;background:var(--he-color-accent);flex:none;overflow:hidden}.brand-mountain{position:relative;width:20px;height:17px}.mountain-slope,.mountain-base{position:absolute;height:2px;border-radius:2px;background:var(--he-color-on-accent);transform-origin:left center}.mountain-back-left{left:1px;top:14px;width:12px;transform:rotate(-58deg)}.mountain-back-right{left:7px;top:3.8px;width:13px;transform:rotate(58deg)}.mountain-front-left{left:9px;top:12px;width:7px;transform:rotate(-42deg)}.mountain-front-right{left:14px;top:7px;width:9px;transform:rotate(61deg)}.mountain-base{left:1px;top:15px;width:18px}.brand-name,.brand-caption{display:block;line-height:1.2}.brand-name{font-size:16px;font-weight:700;color:var(--he-text, var(--he-color-text))}.brand-caption{margin-top:4px;color:var(--he-muted, var(--he-color-muted));font-size:10px;letter-spacing:.12em}
 .home-tabs{display:flex;align-items:center;gap:5px;padding:4px;border-radius:14px;background:rgba(255,255,255,.05)}.home-tab{display:block;padding:10px 13px;border-radius:10px;color:var(--he-muted, var(--he-color-muted));font-size:13px;text-decoration:none;white-space:nowrap}.home-tab.active{background:var(--he-color-accent);color:var(--he-color-on-accent);font-weight:700}.home-cta{margin-left:auto!important;margin-right:0!important;flex:none;max-width:none!important;padding:9px 16px!important;border-radius:12px!important}
 .earth-stage{min-height:0;padding:12px 12px 0;box-sizing:border-box;}
 .explore-panel{display:flex;flex-direction:column;min-height:0;}
 @supports (height:100dvh){.page{--he-home-mobile-panel-height:min(63dvh,585px)}}
 @media(min-width:901px){.page{display:grid;grid-template-columns:minmax(0,1fr) var(--he-home-panel-width, 374px);grid-template-rows:var(--he-home-topbar-height, 66px) minmax(0,1fr);height:calc(100dvh - 50px);min-height:0;padding:12px 20px 20px;gap:12px 20px;box-sizing:border-box}.home-topbar{grid-column:1/-1;grid-row:1;margin:0}.earth-stage{grid-column:1;grid-row:2;min-width:0;padding:0}.explore-panel{grid-column:2;grid-row:2;width:100%;min-height:0;background:var(--he-overlay, rgba(5,12,18,.84));border:1px solid var(--he-overlay-border, rgba(255,255,255,.12));border-radius:var(--he-home-panel-radius, 24px);overflow:hidden;backdrop-filter:blur(12px)}.list{min-height:0;height:0;flex:1}.hero{padding-top:24px!important}.chips{white-space:normal}.chips-inner{display:flex;flex-wrap:wrap;width:100%;box-sizing:border-box}}
-@media(max-width:900px){.page{position:relative;display:block;height:100vh;height:100dvh;min-height:0;overflow:hidden;box-sizing:border-box}.home-topbar{position:absolute;z-index:20;top:calc(var(--status-bar-height, 0px) + 8px);left:10px;right:10px;margin:0}.home-brand{min-width:0}.home-tabs{display:none}.brand-caption{display:none}.earth-stage{position:absolute;z-index:1;inset:0;padding:0}.explore-panel{position:absolute;z-index:12;left:8px;right:8px;bottom:58px;height:var(--he-home-mobile-panel-height);max-height:585px;border:1px solid var(--he-overlay-border, rgba(255,255,255,.12));border-radius:var(--he-home-panel-radius, 24px);background:var(--he-overlay, rgba(5,12,18,.84));overflow:hidden;box-sizing:border-box;box-shadow:0 18px 50px rgba(0,0,0,.3);backdrop-filter:blur(14px)}.hero{padding:14px 16px 8px}.hero-title{font-size:24px}.hero-sub{font-size:11px}.list{height:0;min-height:0;flex:1}.globe-shell{height:100%;border-radius:0}}
+@media(max-width:900px){.page{position:relative;display:block;height:100vh;height:100dvh;min-height:0;overflow:hidden;box-sizing:border-box}.home-topbar{position:absolute;z-index:20;top:calc(var(--he-status-bar, var(--status-bar-height, 0px)) + 8px);left:10px;right:calc(10px + var(--he-capsule-inset, 0px));margin:0}.home-brand{min-width:0}.home-tabs{display:none}.brand-caption{display:none}.earth-stage{position:absolute;z-index:1;inset:0;padding:0}.explore-panel{position:absolute;z-index:12;left:8px;right:8px;bottom:calc(50px + env(safe-area-inset-bottom) + 8px);height:var(--he-home-mobile-panel-height);max-height:585px;border:1px solid var(--he-overlay-border, rgba(255,255,255,.12));border-radius:var(--he-home-panel-radius, 24px);background:var(--he-overlay, rgba(5,12,18,.84));overflow:hidden;box-sizing:border-box;box-shadow:0 18px 50px rgba(0,0,0,.3);backdrop-filter:blur(14px)}.hero{padding:14px 16px 8px}.hero-title{font-size:24px}.hero-sub{font-size:11px}.list{height:0;min-height:0;flex:1}.globe-shell{height:100%;border-radius:0}}
 @media(max-width:900px){.home-topbar{height:var(--he-home-mobile-topbar-height,58px);min-height:var(--he-home-mobile-topbar-height,58px);border-radius:var(--he-home-mobile-topbar-radius,17px)}.brand-mark{width:var(--he-home-mobile-brand-mark-size,36px);height:var(--he-home-mobile-brand-mark-size,36px)}}
 @media(max-width:560px){.page{--he-home-mobile-panel-height:min(50vh,440px)}@supports (height:100dvh){.page{--he-home-mobile-panel-height:min(50dvh,440px)}}.explore-panel{max-height:440px}.home-topbar{gap:8px;min-height:var(--he-home-mobile-topbar-height, 58px);padding:0 10px;border-radius:var(--he-home-mobile-topbar-radius, 17px)}.home-brand{gap:7px;min-width:0}.brand-mark{width:var(--he-home-mobile-brand-mark-size, 36px);height:var(--he-home-mobile-brand-mark-size, 36px)}.brand-name{font-size:14px}.brand-caption{font-size:8px}.home-tabs{display:none}.home-cta{padding:8px 11px!important;font-size:12px!important}.earth-stage{padding:0}}
 .hero { padding: 14px 16px 8px; }

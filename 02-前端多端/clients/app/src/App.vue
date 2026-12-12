@@ -65,7 +65,6 @@ onHide(() => {
   setSyncForeground(false);
   setNewsForeground(false);
   setOfflineUpdatesForeground(false);
-  console.log("App Hide");
 });
 </script>
 <style>
