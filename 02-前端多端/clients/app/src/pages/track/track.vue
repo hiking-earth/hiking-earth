@@ -1,5 +1,5 @@
 <template>
-  <view class="page">
+  <view class="he-page page">
     <!-- 记录面板 -->
     <view class="panel">
       <view class="stats">
@@ -30,7 +30,7 @@
     <view v-if="state==='idle'&&unassignedDraft" class="privacy-note"><text>发现一条匿名或未记录账号归属的旧轨迹草稿，默认隐藏。</text><button @click="claimLegacyDraft">确认归属后恢复草稿</button></view>
     <text v-if="hiddenTrackCount" class="privacy-note">另有 {{ hiddenTrackCount }} 条其他账号或未归属轨迹在本机隐藏。需要转存时请到“我的 → 云同步全部轨迹”逐步确认。</text>
     <!-- 历史轨迹 -->
-    <scroll-view scroll-y class="list">
+    <scroll-view scroll-y class="list" :show-scrollbar="false">
       <view class="group-title">我的轨迹（{{ tracks.length }}）</view>
       <view v-for="t in tracks" :key="t.id" class="card" @click="goDetail(t.id)">
         <view class="card-l">
@@ -324,7 +324,7 @@ onUnmounted(() => {
 .btn.pause { background: var(--he-color-warning); color: var(--he-color-on-warning); }
 .btn.stop { background: var(--he-color-danger); color: var(--he-color-on-accent); }
 .hint { display: block; margin-top: 8px; font-size: 11px; color: var(--he-color-muted); text-align: center; }
-.list { flex: 1; padding: 0 16px; box-sizing: border-box; }
+.list { flex: 1; height: 0; min-height: 0; padding: 0 16px calc(16px + env(safe-area-inset-bottom)); box-sizing: border-box; }
 .group-title { font-size: 12px; color: var(--he-color-muted); margin: 8px 0; }
 .card { display: flex; align-items: center; background: var(--he-color-panel); border-radius: var(--he-card-radius, 16px); padding: 14px 12px; margin-bottom: 8px; }
 .card-l { flex: 1; display: flex; flex-direction: column; gap: 4px; }

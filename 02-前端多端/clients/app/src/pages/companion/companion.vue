@@ -20,12 +20,17 @@
         <button v-if="myOpenid && p.openid === myOpenid" size="mini" @click="contacts(p)">查看报名联系信息</button>
         <button v-else-if="joined(p)" size="mini" @click="cancelJoin(p)">取消报名</button>
       </view>
-      <view v-if="posts.length === 0" class="empty">{{ loadError || "还没有约伴帖，来发第一条" }}</view>
+      <view v-if="posts.length === 0" class="empty-state">
+        <image class="empty-mark" src="/static/brand-icon.png" mode="aspectFit" aria-hidden="true" />
+        <text class="empty-title">{{ loadError || '还没有约伴帖' }}</text>
+        <text class="empty-sub">{{ loadError ? '网络恢复后可重试，或下拉刷新列表' : '发一条试试：写清路线、日期和集合点，更容易约到同路人' }}</text>
+        <button size="mini" class="empty-cta he-primary" @click="newPost">发第一条约伴</button>
+      </view>
       <view class="notice">社区内容发布前需要审核；请勿发布他人位置等敏感信息。发现违规可长按帖子举报。</view>
     </scroll-view>
 
     <view v-if="joiningPost" class="mask" @click="cancelRegistration()"><view class="form" @click.stop><text class="form-title">活动报名</text><text>{{joiningPost.title}}</text><input :disabled="submitting" v-model="birth" class="input" placeholder="出生日期 YYYY-MM-DD（不保存完整生日）" /><input :disabled="submitting" v-model="emergency" maxlength="200" class="input" placeholder="紧急联系人姓名与电话" /><view><switch :color="HE_PALETTE.accent" :disabled="submitting" :checked="guardian" @change="guardian=eventValue($event)" /><text>未成年人由监护人填写并确认</text></view><view><switch :color="HE_PALETTE.accent" :disabled="submitting" :checked="contactConsent" @change="contactConsent=eventValue($event)" /><text>同意将紧急联系信息提供给发起人；取消报名即删除，未取消时在出发日期后30天删除</text></view><button :disabled="submitting" @click="submitRegistration">确认报名</button><button @click="cancelRegistration()">取消</button></view></view>
-    <view class="fab" @click="newPost">＋ 发约伴</view>
+    <view v-if="posts.length > 0" class="fab" @click="newPost">＋ 发约伴</view>
 
     <!-- 发帖弹窗 -->
     <view v-if="showForm" class="mask" @click="cancelForm()">
@@ -231,6 +236,11 @@ async function submit() {
 .join { padding: 4px 16px; background: var(--he-color-accent); color: var(--he-color-on-accent); font-size: 12px; font-weight: 600; border-radius: var(--he-control-radius, 12px); }
 .join.full { background: var(--he-color-surface); color: var(--he-color-muted); }
 .empty { text-align: center; color: var(--he-color-muted); padding: 40px 0; font-size: 13px; }
+.empty-state { display:flex;flex-direction:column;align-items:center;gap:8px;padding:48px 24px 32px;text-align:center; }
+.empty-mark { width:56px;height:56px;border-radius:18px;background:var(--he-color-surface); }
+.empty-title { font-size:16px;font-weight:600;color:var(--he-color-text); }
+.empty-sub { font-size:13px;line-height:1.5;color:var(--he-color-muted);max-width:260px; }
+.empty-cta { margin-top:4px;padding:0 18px;min-height:38px;line-height:36px; }
 .notice { margin: 12px 0 80px; font-size: 10px; color: var(--he-color-muted); line-height: 1.7; }
 .fab { position: fixed; right: 16px; bottom: calc(24px + env(safe-area-inset-bottom)); padding: 10px 18px; background: var(--he-color-accent); color: var(--he-color-on-accent); font-size: 14px; font-weight: 600; border-radius: var(--he-control-radius, 12px); box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
 .mask { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: flex-end; }
